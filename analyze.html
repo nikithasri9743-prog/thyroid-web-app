@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThyroidCare | Analyze</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="analyze-page">
+  <div class="overlay"></div>
+
+  <div class="app-card analysis-card form-center">
+    <div class="topbar">
+      <div>
+        <h1>Condition Analysis</h1>
+        <p>Enter hormone levels to analyze thyroid condition</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="secondary-btn" onclick="goDashboard()">Dashboard</button>
+        <button class="secondary-btn" onclick="goInsights()">Insights</button>
+        <button class="secondary-btn" onclick="goAlerts()">Alerts</button>   
+        <button class="secondary-btn" onclick="logout()">Logout</button>
+</div>
+      </div>
+    </div>
+
+    <div class="app-card analysis-card">
+      <div class="grid-two">
+        <div class="form-group">
+          <label for="tsh">TSH Level</label>
+          <input type="number" step="any" id="tsh" placeholder="Enter TSH level" />
+        </div>
+
+        <div class="form-group">
+          <label for="t3">T3 Level</label>
+          <input type="number" step="any" id="t3" placeholder="Enter T3 level" />
+        </div>
+
+        <div class="form-group">
+          <label for="t4">T4 Level</label>
+          <input type="number" step="any" id="t4" placeholder="Enter T4 level" />
+        </div>
+      </div>
+
+      <button class="main-btn full-btn" onclick="analyze()">Analyze and Send Email</button>
+
+      <div class="result-panel">
+        <h3>Analysis Result</h3>
+        <p><strong>Status:</strong> <span id="result">-</span></p>
+        <p><strong>Details:</strong></p>
+        <p id="details">No analysis yet.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

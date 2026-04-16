@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Account</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+
+<div class="page-center">
+  <div class="app-card login-card">
+    <h1>Create Account</h1>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="signupEmail" placeholder="Enter email">
+    </div>
+
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" id="signupUser" placeholder="Enter username">
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="signupPass" placeholder="Enter password">
+    </div>
+    <button class="main-btn full-btn" onclick="signup()">
+  Create Account
+</button>
+    <p style="margin-top:10px;">
+      Already have account?
+      <a href="index.html">Login</a>
+    </p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

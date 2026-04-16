@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thyroid Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dashboard-page">
+
+  <div class="overlay"></div>
+
+  <div class="dashboard-wrapper">
+    <div class="dashboard-header">
+      <h1>Thyroid Analysis Dashboard</h1>
+      <p>Patient Demographic Analysis and Hormone Level Analysis</p>
+    </div>
+
+    <div class="dashboard-section">
+      <h2>Dashboard 1: Patient Demographic Analysis</h2>
+      <div class="tableau-box">
+        <iframe
+          src="https://public.tableau.com/views/Book2_17737293982310/Dashboard1?:showVizHome=no"
+          title="Patient Demographic Analysis"
+          class="tableau-frame">
+        </iframe>
+      </div>
+    </div>
+
+    <div class="dashboard-section">
+      <h2>Dashboard 2: Hormone Level Analysis</h2>
+      <div class="tableau-box">
+        <iframe
+          src="https://public.tableau.com/views/Book2_17737293982310/Dashboard2?:showVizHome=no"
+          title="Hormone Level Analysis"
+          class="tableau-frame">
+        </iframe>
+      </div>
+    </div>
+<div class="topbar-actions">
+  <button class="secondary-btn" onclick="goAnalyze()">Analyze</button>
+  <button class="secondary-btn" onclick="goInsights()">Insights</button>
+  <button class="secondary-btn" onclick="goAlerts()">Alerts</button>
+  <button class="secondary-btn" onclick="logout()">Logout</button>
+</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

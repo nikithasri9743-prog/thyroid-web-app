@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThyroidCare | Insights</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="insights-page">
+  <div class="overlay"></div>
+
+  <div class="main-layout narrow-layout">
+    <div class="topbar">
+      <div>
+        <h1>Health Insights</h1>
+        <p>Condition-based thyroid guidance</p>
+      </div>
+<div class="topbar-actions">
+  <button class="secondary-btn" onclick="goDashboard()">Dashboard</button>
+  <button class="secondary-btn" onclick="goAnalyze()">Analyze</button>
+  <button class="secondary-btn" onclick="goAlerts()">Alerts</button>
+  <button class="secondary-btn" onclick="logout()">Logout</button>
+</div>
+    </div>
+
+    <div class="app-card content-card">
+      <div class="alert-block">
+        <h3>Condition Summary</h3>
+        <p id="insightResult">No analysis available yet.</p>
+      </div>
+
+      <div class="alert-block">
+        <h3>Possible Symptoms</h3>
+        <p id="possibleSymptoms">-</p>
+      </div>
+
+      <div class="alert-block">
+        <h3>Precautions</h3>
+        <p id="precautionsText">-</p>
+      </div>
+
+      <div class="alert-block">
+        <h3>Food and Diet Tips</h3>
+        <p id="foodTips">-</p>
+      </div>
+
+      <div class="alert-block">
+        <h3>General Health Tips</h3>
+        <p id="healthTips">-</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

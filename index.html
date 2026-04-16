@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ThyroidCare | Login</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="login-page">
+  <div class="overlay"></div>
+
+  <div class="page-center">
+    <div class="app-card login-card">
+      <div class="app-logo">🩺</div>
+      <h1>Thyroid Analysis</h1>
+      <p class="sub-title">Smart Thyroid Disease Analysis Web Application</p>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter your email">
+      </div>
+
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="username" placeholder="Enter your username">
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter your password">
+      </div>
+
+      <button class="main-btn full-btn" onclick="login()">Login</button>
+
+      <!-- CREATE ACCOUNT LINK -->
+      <p style="margin-top:15px; text-align:center;">
+        Don't have an account?
+        <a href="signup.html" style="color:#00c6ff; font-weight:bold;">
+          Create Account
+        </a>
+      </p>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

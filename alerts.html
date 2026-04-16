@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ThyroidCare | Alerts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="alerts-page">
+<div class="overlay"></div>
+
+<div class="main-layout narrow-layout">
+
+  <div class="topbar">
+    <div>
+      <h1>Alert Notification</h1>
+      <p>Your report has been delivered</p>
+    </div>
+  <div class="topbar-actions">
+  <button class="secondary-btn" onclick="goDashboard()">Dashboard</button>
+  <button class="secondary-btn" onclick="goAnalyze()">Analyze</button>
+  <button class="secondary-btn" onclick="goInsights()">Insights</button>
+  <button class="secondary-btn" onclick="logout()">Logout</button>
+</div>
+  </div>
+
+  <div class="app-card content-card">
+
+    <!-- ✅ Success Message -->
+    <div class="alert-block success-box">
+      <h2>✅ Email Sent Successfully!</h2>
+      <p>Your thyroid analysis report has been sent to your registered email.</p>
+      <p><strong id="alertEmail"></strong></p>
+      <p>Please check your inbox or spam folder.</p>
+    </div>
+
+    <!-- ⭐ Feedback Section -->
+    <div class="alert-block">
+      <h3>Give Your Feedback</h3>
+
+      <label>Rate your experience:</label>
+      <select id="rating">
+        <option value="">Select Rating</option>
+        <option>⭐ 1</option>
+        <option>⭐ 2</option>
+        <option>⭐ 3</option>
+        <option>⭐ 4</option>
+        <option>⭐ 5</option>
+      </select>
+
+      <label style="margin-top:10px;">Your Feedback:</label>
+      <textarea id="feedbackText" placeholder="Enter your feedback..." rows="4"></textarea>
+
+      <button onclick="submitFeedback()">Submit Feedback</button>
+
+      <p id="feedbackMsg"></p>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
