@@ -1,48 +1,18 @@
 const express = require("express");
 const cors = require("cors");
 const nodemailer = require("nodemailer");
-const mongoose = require("mongoose");
 const bcrypt = require("bcrypt");
 require("dotenv").config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Connect to MongoDB
-mongoose.connect(process.env.MONGODB_URI)
-  .then(() => console.log("Connected to MongoDB"))
-  .catch(err => console.error("MongoDB connection error:", err));
-
-// User Schema
-const userSchema = new mongoose.Schema({
-  email: { type: String, required: true, unique: true },
-  username: { type: String, required: true, unique: true },
-  password: { type: String, required: true },
-  createdAt: { type: Date, default: Date.now }
-});
-
-const User = mongoose.model("User", userSchema);
-
-// Analysis Schema
-const analysisSchema = new mongoose.Schema({
-  email: { type: String, required: true },
-  tsh: { type: Number, required: true },
-  t3: { type: Number, required: true },
-  t4: { type: Number, required: true },
-  result: { type: String, required: true },
-  advice: { type: String, required: true },
-  precautions: { type: String, required: true },
-  treatment: { type: String, required: true },
-  symptoms: [{ type: String }],
-  foodTips: [{ type: String }],
-  healthTips: [{ type: String }],
-  createdAt: { type: Date, default: Date.now }
-});
-
-const Analysis = mongoose.model("Analysis", analysisSchema);
-
 app.use(cors());
 app.use(express.json());
+
+// Temporary local storage
+let users = [];
+let analyses = [];
 
 app.get("/", (req, res) => {
   res.send("Backend is running");
@@ -162,7 +132,8 @@ const transporter = nodemailer.createTransport({
     pass: process.env.EMAIL_PASS
   }
 });
-// User registration endpoint
+
+// Register
 app.post("/register", async (req, res) => {
   try {
     const { email, username, password } = req.body;
@@ -173,26 +144,26 @@ app.post("/register", async (req, res) => {
       });
     }
 
-    // Check if user already exists
-    const existingUser = await User.findOne({ $or: [{ email }, { username }] });
+    const existingUser = users.find(
+      (user) => user.email === email || user.username === username
+    );
+
     if (existingUser) {
       return res.status(400).json({
         message: "User with this email or username already exists."
       });
     }
 
-    // Hash password
-    const saltRounds = 10;
-    const hashedPassword = await bcrypt.hash(password, saltRounds);
+    const hashedPassword = await bcrypt.hash(password, 10);
 
-    // Create new user
-    const newUser = new User({
+    const newUser = {
       email,
       username,
-      password: hashedPassword
-    });
+      password: hashedPassword,
+      createdAt: new Date()
+    };
 
-    await newUser.save();
+    users.push(newUser);
 
     res.status(201).json({
       message: "User registered successfully."
@@ -205,7 +176,7 @@ app.post("/register", async (req, res) => {
   }
 });
 
-// User login endpoint
+// Login
 app.post("/login", async (req, res) => {
   try {
     const { email, username, password } = req.body;
@@ -216,16 +187,18 @@ app.post("/login", async (req, res) => {
       });
     }
 
-    // Find user by email and username
-    const user = await User.findOne({ email, username });
+    const user = users.find(
+      (u) => u.email === email && u.username === username
+    );
+
     if (!user) {
       return res.status(401).json({
         message: "Invalid credentials."
       });
     }
 
-    // Check password
     const isValidPassword = await bcrypt.compare(password, user.password);
+
     if (!isValidPassword) {
       return res.status(401).json({
         message: "Invalid credentials."
@@ -246,11 +219,13 @@ app.post("/login", async (req, res) => {
     });
   }
 });
+
+// Analyze
 app.post("/analyze", async (req, res) => {
   try {
     const { email, tsh, t3, t4 } = req.body;
 
-    if (!email || !tsh || !t3 || !t4) {
+    if (!email || tsh === undefined || t3 === undefined || t4 === undefined) {
       return res.status(400).json({
         message: "Email, TSH, T3 and T4 are required."
       });
@@ -258,8 +233,7 @@ app.post("/analyze", async (req, res) => {
 
     const analysis = analyzeData(tsh, t3, t4);
 
-    // Save analysis to database
-    const newAnalysis = new Analysis({
+    const newAnalysis = {
       email,
       tsh: Number(tsh),
       t3: Number(t3),
@@ -270,10 +244,11 @@ app.post("/analyze", async (req, res) => {
       treatment: analysis.treatment,
       symptoms: analysis.symptoms,
       foodTips: analysis.foodTips,
-      healthTips: analysis.healthTips
-    });
+      healthTips: analysis.healthTips,
+      createdAt: new Date()
+    };
 
-    await newAnalysis.save();
+    analyses.push(newAnalysis);
 
     const mailText = `
 Thyroid Analysis Report
@@ -319,20 +294,16 @@ This is only an educational alert. Please consult a doctor.
   }
 });
 
-// Get analysis history for a user
-app.get("/analysis/:email", async (req, res) => {
+// Analysis history
+app.get("/analysis/:email", (req, res) => {
   try {
     const { email } = req.params;
 
-    if (!email) {
-      return res.status(400).json({
-        message: "Email is required."
-      });
-    }
+    const userAnalyses = analyses
+      .filter((item) => item.email === email)
+      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
-    const analyses = await Analysis.find({ email }).sort({ createdAt: -1 });
-
-    res.json(analyses);
+    res.json(userAnalyses);
   } catch (error) {
     console.error("Analysis history error:", error);
     res.status(500).json({
@@ -342,5 +313,5 @@ app.get("/analysis/:email", async (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+  console.log("Server started");
 });

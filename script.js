@@ -1,7 +1,9 @@
+const BASE_URL = "http://127.0.0.1:5000";
+
 async function signup() {
-  const email = document.getElementById("signupEmail").value.trim();
-  const username = document.getElementById("signupUser").value.trim();
-  const password = document.getElementById("signupPass").value.trim();
+  const email = document.getElementById("signupEmail")?.value.trim();
+  const username = document.getElementById("signupUser")?.value.trim();
+  const password = document.getElementById("signupPass")?.value.trim();
 
   if (!email || !username || !password) {
     alert("Please fill all fields");
@@ -9,7 +11,7 @@ async function signup() {
   }
 
   try {
-    const response = await fetch("http://localhost:5000/register", {
+    const response = await fetch(`${BASE_URL}/register`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -20,22 +22,22 @@ async function signup() {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.message || "Failed to register.");
+      alert(data.message || "Failed to register.");
+      return;
     }
 
     alert("Account created successfully!");
-
-    // Go to login page
     window.location.href = "index.html";
   } catch (error) {
     console.error("Signup error:", error);
-    alert("Could not connect to backend. Make sure node server.js is running in backend folder.");
+    alert("Backend connection failed. Make sure server is running on port 5000.");
   }
 }
+
 async function login() {
-  const email = document.getElementById("email").value.trim();
-  const username = document.getElementById("username").value.trim();
-  const password = document.getElementById("password").value.trim();
+  const email = document.getElementById("email")?.value.trim();
+  const username = document.getElementById("username")?.value.trim();
+  const password = document.getElementById("password")?.value.trim();
 
   if (!email || !username || !password) {
     alert("Please fill all fields");
@@ -43,7 +45,7 @@ async function login() {
   }
 
   try {
-    const response = await fetch("http://localhost:5000/login", {
+    const response = await fetch(`${BASE_URL}/login`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -54,18 +56,21 @@ async function login() {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.message || "Failed to login.");
+      alert(data.message || "Failed to login.");
+      return;
     }
 
     localStorage.setItem("userEmail", email);
     localStorage.setItem("userName", username);
 
+    alert("Login successful!");
     window.location.href = "dashboard.html";
   } catch (error) {
     console.error("Login error:", error);
-    alert("Could not connect to backend. Make sure node server.js is running in backend folder.");
+    alert("Backend connection failed. Make sure server is running on port 5000.");
   }
 }
+
 function goDashboard() {
   window.location.href = "dashboard.html";
 }
@@ -80,12 +85,6 @@ function goInsights() {
 
 function goAlerts() {
   window.location.href = "alerts.html";
-}
-
-function logout() {
-  localStorage.clear();
-  alert("Logout successful.");
-  window.location.href = "index.html";
 }
 
 function loadWelcome() {
@@ -115,7 +114,7 @@ async function analyze() {
   }
 
   try {
-    const response = await fetch("http://localhost:5000/analyze", {
+    const response = await fetch(`${BASE_URL}/analyze`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -126,8 +125,11 @@ async function analyze() {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.message || "Failed to analyze.");
+      alert(data.message || "Failed to analyze.");
+      return;
     }
+
+    localStorage.setItem("analysisResult", data.result || "");
 
     const detailsText =
       `Advice: ${data.advice}\n\nPrecautions: ${data.precautions}\n\nTreatment: ${data.treatment}`;
@@ -146,7 +148,7 @@ async function analyze() {
     alert("Analysis completed and email sent successfully.");
   } catch (error) {
     console.error("Analyze error:", error);
-    alert("Could not connect to backend. Make sure node server.js is running in backend folder.");
+    alert("Backend connection failed. Make sure server is running on port 5000.");
   }
 }
 
@@ -169,14 +171,14 @@ async function loadInsights() {
   }
 
   try {
-    const response = await fetch(`http://localhost:5000/analysis/${email}`);
+    const response = await fetch(`${BASE_URL}/analysis/${encodeURIComponent(email)}`);
     const analyses = await response.json();
 
     if (!response.ok) {
       throw new Error("Failed to load analysis history.");
     }
 
-    if (analyses.length === 0) {
+    if (!analyses.length) {
       resultBox.innerText = "No analysis available yet.";
       symptomBox.innerText = "-";
       precautionBox.innerText = "-";
@@ -185,7 +187,6 @@ async function loadInsights() {
       return;
     }
 
-    // Get the latest analysis
     const latestAnalysis = analyses[0];
 
     resultBox.innerText = latestAnalysis.result || "No analysis available yet.";
@@ -242,6 +243,7 @@ function submitFeedback() {
   document.getElementById("rating").value = "";
   document.getElementById("feedbackText").value = "";
 }
+
 function logout() {
   alert("Logout successful!");
   localStorage.clear();
