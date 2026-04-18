@@ -1,3 +1,7 @@
+const path = require("path");
+app.use(cors());
+app.use(express.json());
+app.use(express.static(path.join(__dirname)));
 const express = require("express");
 const cors = require("cors");
 const nodemailer = require("nodemailer");
@@ -312,6 +316,6 @@ app.get("/analysis/:email", (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log("Server started");
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server running on http://0.0.0.0:${PORT}`);
 });
